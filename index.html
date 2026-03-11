@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konversi Mata Uang</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        const currencyFirstEl = document.getElementById("currency-first");
+const worthFirstEl = document.getElementById("worth-first");
+
+const currencySecondEl = document.getElementById("currency-second");
+const worthSecondEl = document.getElementById("worth-second");
+
+const exchangeRateEl = document.getElementById("exchange-rate");
+
+function updateRate() {
+
+    fetch(`https://v6.exchangerate-api.com/v6/6f88e3aca88bc47cb9368b52/latest/${currencyFirstEl.value}`)
+        .then(res => res.json())
+        .then(data => {
+
+            const rate = data.conversion_rates[currencySecondEl.value];
+
+         
+            exchangeRateEl.innerText = `1 ${currencyFirstEl.value} = ${rate} ${currencySecondEl.value}`;
+
+            
+            worthSecondEl.value = (worthFirstEl.value * rate).toFixed(2);
+
+            console.log(rate);
+        });
+}
+
+currencyFirstEl.addEventListener("change", updateRate);
+currencySecondEl.addEventListener("change", updateRate);
+worthFirstEl.addEventListener("input", updateRate);
+
+
+updateRate();
+    </script>
+    <style>
+        body{
+    background: linear-gradient(135deg, bisque, #ffd6a5);
+    display:flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0;
+    padding: 0;
+}
+
+.container{
+    background: linear-gradient(145deg, rgb(73, 144, 216), rgb(42, 109, 176));
+    color: rgb(251, 223, 186);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.container:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.3);
+}
+
+.currency-container{
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.currency-container select{
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    background-color: rgba(255,255,255,0.2);
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.currency-container select:hover{
+    background-color: rgba(0,0,0,0.10);
+}
+
+.currency-container input{
+    border: 0;
+    background-color: transparent;
+    font-size: 25px;
+    text-align: right;
+    color: rgb(29, 219, 219);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.exchange-rate{
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 10px;
+    color: #eaffff;
+}
+
+select:focus,
+input:focus{
+    outline: 0;
+}
+
+/* Signature styling */
+.signature{
+    position: fixed;
+    bottom: 12px;
+    right: 18px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: rgba(0,0,0,0.6);
+    font-family: 'Courier New', Courier, monospace;
+    animation: floatSignature 4s ease-in-out infinite;
+    transition: all 0.3s ease;
+}
+
+.signature:hover{
+    color: #ffffff;
+    text-shadow:
+        0 0 5px rgba(255,255,255,0.8),
+        0 0 10px rgba(0,255,255,0.6),
+        0 0 15px rgba(0,255,255,0.4);
+    transform: scale(1.05);
+}
+
+@keyframes floatSignature{
+    0%{ transform: translateY(0px); }
+    50%{ transform: translateY(-3px); }
+    100%{ transform: translateY(0px); }
+}
+
+.bg-shape{
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.5;
+    z-index: -1;
+}
+
+.shape1{
+    width: 400px;
+    height: 400px;
+    background: rgb(255,150,120);
+    top: -100px;
+    left: -100px;
+    animation: move1 18s infinite alternate ease-in-out;
+}
+
+.shape2{
+    width: 350px;
+    height: 350px;
+    background: rgb(120,200,255);
+    bottom: -120px;
+    right: -120px;
+    animation: move2 20s infinite alternate ease-in-out;
+}
+
+@keyframes move1{
+    0%{transform: translate(0,0);}
+    100%{transform: translate(120px,80px);}
+}
+
+@keyframes move2{
+    0%{transform: translate(0,0);}
+    100%{transform: translate(-120px,-90px);}
+}
+    </style>
+</head>
+<body>
+    <div class="bg-shape shape1"></div>
+<div class="bg-shape shape2"></div>
+    <div class="container">
+        <h1>Konversi Mata Uang</h1>
+        <div class="currency-container">
+            <select id="currency-first">
+                <option value="AUD">AUD</option>
+                <option value="CAD">CAD</option>
+                <option value="EUR">EUR</option>
+                <option value="IDR"selected>IDR</option>
+                <option value="CNY">CNY</option>
+                <option value="JPY">JPY</option>
+                <option value="USD">USD</option>
+            </select>
+            <input type="number" id="worth-first"
+            value="1" min="0">
+        </div>
+        <div class="currency-container">
+            <select id="currency-second">
+                <option value="AUD">AUD</option>
+                <option value="CAD">CAD</option>
+                <option value="EUR">EUR</option>
+                <option value="IDR">IDR</option>
+                <option value="CNY"selected>CNY</option>
+                <option value="JPY">JPY</option>
+                <option value="USD">USD</option>
+            </select>
+            <input type="number" id="worth-second"
+            value="1" min="0" disabled>
+        </div>
+        <p class="exchange-rate" 
+        id="exchange-rate">1 IDR = ... CNY</p>
+    </div>
+    <script src="index.js"></script>
+    <div class="signature">Melinda Odelia Xie XII-G 2026
+    </div>
+</body>
+
+</html>
+
